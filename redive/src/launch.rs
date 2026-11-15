@@ -714,6 +714,19 @@ mod tests {
             .map(|s| s.to_string())
             .collect();
         assert_eq!(find_target_arg(&no_exe, "redive.exe"), None);
+
+        // Wrapper expansion: runner + verb precede the actual exe (e.g. `%command%` from a
+        // native launcher passing `proton run /path/to/game.exe`).
+        let proton_cmd: Vec<String> = [
+            "proton", "run", "/games/ExampleGame/ExampleGame.exe", "--args",
+        ]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+        assert_eq!(
+            find_target_arg(&proton_cmd, "redive.exe"),
+            Some(("/games/ExampleGame/ExampleGame.exe".to_string(), 2))
+        );
     }
 
     #[test]

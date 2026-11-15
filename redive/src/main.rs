@@ -26,24 +26,23 @@ fn main() {
         Some("restore") => cmd_restore(&args[2..]),
         Some("launch") => launch::run(&args[2..]),
         Some(cmd) => {
-            // Check if first argument is an explicit executable to launch (e.g. Steam launch options `redive Game.exe`)
+            // Check if first argument is an explicit executable to launch (e.g. Steam launch options
+            // `redive Game.exe`, or a wrapper expansion like `redive proton run Game.exe`).
+            // find_target_arg inside launch::run scans the full argument list for the first .exe,
+            // so non-exe tokens that precede it (runner name, verb, flags) are handled correctly.
             let trimmed = cmd.trim_matches('"');
-            let is_exe = Path::new(trimmed)
-                .extension()
-                .is_some_and(|e| e.eq_ignore_ascii_case("exe"));
             let is_self = Path::new(trimmed)
                 .file_name()
                 .is_some_and(|n| n.to_string_lossy().eq_ignore_ascii_case("redive.exe"));
 
-            if is_exe && !is_self {
-                launch::run(&args[1..]);
-            } else if is_self {
+            if is_self {
                 eprintln!("error: cannot launch redive itself\nRun 'redive --help' for usage.");
                 std::process::exit(2);
-            } else {
-                eprintln!("error: unrecognized command or invalid argument '{cmd}'\nRun 'redive --help' for usage.");
-                std::process::exit(2);
             }
+
+            // Delegate to the launch path; find_target_arg will locate the .exe in the full list.
+            // If there's genuinely no .exe target, launch::run will report a clean error.
+            launch::run(&args[1..]);
         }
     }
 }
