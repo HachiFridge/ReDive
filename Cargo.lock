@@ -523,8 +523,8 @@ dependencies = [
 
 [[package]]
 name = "senbei-crypto"
-version = "1.3.4"
-source = "git+https://github.com/Tenshou170/Senbei.git#f3005e38c36bcb606af13d36258c557009e53838"
+version = "1.4.1"
+source = "git+https://github.com/Tenshou170/Senbei.git#c1e4826cf7d2dadf2c347fb437581a04bc78ad2a"
 dependencies = [
  "aes",
  "thiserror",
@@ -532,8 +532,8 @@ dependencies = [
 
 [[package]]
 name = "senbei-elf"
-version = "1.3.4"
-source = "git+https://github.com/Tenshou170/Senbei.git#f3005e38c36bcb606af13d36258c557009e53838"
+version = "1.4.1"
+source = "git+https://github.com/Tenshou170/Senbei.git#c1e4826cf7d2dadf2c347fb437581a04bc78ad2a"
 dependencies = [
  "goblin",
  "thiserror",
@@ -541,12 +541,13 @@ dependencies = [
 
 [[package]]
 name = "senbei-engine"
-version = "1.3.4"
-source = "git+https://github.com/Tenshou170/Senbei.git#f3005e38c36bcb606af13d36258c557009e53838"
+version = "1.4.1"
+source = "git+https://github.com/Tenshou170/Senbei.git#c1e4826cf7d2dadf2c347fb437581a04bc78ad2a"
 dependencies = [
  "memmap2",
  "senbei-crypto",
  "senbei-elf",
+ "senbei-i18n",
  "senbei-pe",
  "serde",
  "serde_json",
@@ -556,9 +557,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "senbei-i18n"
+version = "1.4.1"
+source = "git+https://github.com/Tenshou170/Senbei.git#c1e4826cf7d2dadf2c347fb437581a04bc78ad2a"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "senbei-io"
-version = "1.3.4"
-source = "git+https://github.com/Tenshou170/Senbei.git#f3005e38c36bcb606af13d36258c557009e53838"
+version = "1.4.1"
+source = "git+https://github.com/Tenshou170/Senbei.git#c1e4826cf7d2dadf2c347fb437581a04bc78ad2a"
 dependencies = [
  "anyhow",
  "indicatif",
@@ -568,6 +577,7 @@ dependencies = [
  "senbei-crypto",
  "senbei-elf",
  "senbei-engine",
+ "senbei-i18n",
  "senbei-metadata",
  "senbei-pe",
  "serde",
@@ -581,8 +591,8 @@ dependencies = [
 
 [[package]]
 name = "senbei-metadata"
-version = "1.3.4"
-source = "git+https://github.com/Tenshou170/Senbei.git#f3005e38c36bcb606af13d36258c557009e53838"
+version = "1.4.1"
+source = "git+https://github.com/Tenshou170/Senbei.git#c1e4826cf7d2dadf2c347fb437581a04bc78ad2a"
 dependencies = [
  "serde",
  "thiserror",
@@ -590,8 +600,8 @@ dependencies = [
 
 [[package]]
 name = "senbei-pe"
-version = "1.3.4"
-source = "git+https://github.com/Tenshou170/Senbei.git#f3005e38c36bcb606af13d36258c557009e53838"
+version = "1.4.1"
+source = "git+https://github.com/Tenshou170/Senbei.git#c1e4826cf7d2dadf2c347fb437581a04bc78ad2a"
 dependencies = [
  "thiserror",
 ]
